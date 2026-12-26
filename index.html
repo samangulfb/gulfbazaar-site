@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GulfBazaar | بازار خلیج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --primary:#0a4d68;
+    --primary-dark:#063a4f;
+    --accent:#f4a261;
+    --accent-dark:#e76f51;
+    --bg:#f8fafc;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --white:#ffffff;
+  }
+  body {
+    font-family:'Vazirmatn','Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  html[lang="en"] body { font-family:'Inter','Vazirmatn',sans-serif; }
+  
+  header {
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    padding:14px 0;
+  }
+  .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.3rem; color:var(--primary); text-decoration:none; }
+  .logo-icon {
+    width:38px; height:38px; border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:1.1rem;
+  }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { color:var(--text); text-decoration:none; font-weight:500; font-size:0.95rem; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--primary); }
+  .nav-actions { display:flex; align-items:center; gap:12px; }
+  .lang-switch {
+    display:flex; background:var(--bg); border-radius:8px; padding:4px;
+    border:1px solid var(--border);
+  }
+  .lang-switch button {
+    border:none; background:transparent; padding:6px 12px;
+    border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem;
+    color:var(--muted); font-family:inherit; transition:all 0.2s;
+  }
+  .lang-switch button.active { background:var(--primary); color:#fff; }
+  .btn {
+    padding:10px 20px; border-radius:8px; border:none; cursor:pointer;
+    font-weight:600; font-size:0.9rem; font-family:inherit;
+    transition:all 0.2s; text-decoration:none; display:inline-block;
+  }
+  .btn-primary { background:var(--primary); color:#fff; }
+  .btn-primary:hover { background:var(--primary-dark); transform:translateY(-1px); }
+  .btn-accent { background:var(--accent); color:#fff; }
+  .btn-accent:hover { background:var(--accent-dark); transform:translateY(-1px); }
+  .btn-outline { background:transparent; color:var(--primary); border:2px solid var(--primary); }
+  .btn-outline:hover { background:var(--primary); color:#fff; }
+  .menu-toggle { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text); }
+
+  .hero {
+    padding:80px 0 100px;
+    background:linear-gradient(135deg,#f0f9ff 0%,#fef3e2 100%);
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-100px; inset-inline-end:-100px;
+    width:400px; height:400px; border-radius:50%;
+    background:radial-gradient(circle,rgba(10,77,104,0.08),transparent 70%);
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:-150px; inset-inline-start:-100px;
+    width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle,rgba(244,162,97,0.12),transparent 70%);
+  }
+  .hero-content { position:relative; z-index:1; max-width:800px; margin:0 auto; text-align:center; }
+  .hero-badge {
+    display:inline-block; padding:6px 16px; background:rgba(10,77,104,0.1);
+    color:var(--primary); border-radius:20px; font-weight:600; font-size:0.85rem;
+    margin-bottom:20px;
+  }
+  .hero h1 {
+    font-size:clamp(2rem,5vw,3.2rem); font-weight:800; line-height:1.2;
+    margin-bottom:20px; color:var(--primary-dark);
+  }
+  .hero h1 span { color:var(--accent-dark); }
+  .hero p { font-size:1.15rem; color:var(--muted); margin-bottom:32px; max-width:600px; margin-inline:auto; }
+  .hero-cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .hero-stats {
+    display:flex; gap:40px; justify-content:center; margin-top:60px;
+    flex-wrap:wrap;
+  }
+  .stat { text-align:center; }
+  .stat-num { font-size:2rem; font-weight:800; color:var(--primary); }
+  .stat-label { font-size:0.9rem; color:var(--muted); }
+
+  section { padding:80px 0; }
+  .section-title { text-align:center; margin-bottom:50px; }
+  .section-title h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; color:var(--primary-dark); margin-bottom:12px; }
+  .section-title p { color:var(--muted); max-width:600px; margin:0 auto; }
+
+  .categories-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; }
+  .category-card {
+    background:var(--white); border-radius:16px; padding:28px 20px;
+    text-align:center; border:1px solid var(--border);
+    transition:all 0.3s; cursor:pointer;
+  }
+  .category-card:hover { transform:translateY(-5px); box-shadow:0 12px 30px rgba(10,77,104,0.12); border-color:var(--primary); }
+  .category-icon { font-size:2.5rem; margin-bottom:12px; }
+  .category-card h3 { font-size:1.05rem; font-weight:700; margin-bottom:6px; color:var(--text); }
+  .category-card p { font-size:0.85rem; color:var(--muted); }
+
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .step {
+    background:var(--white); border-radius:16px; padding:32px 24px;
+    border:1px solid var(--border); position:relative;
+  }
+  .step-num {
+    width:44px; height:44px; border-radius:12px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1.2rem; margin-bottom:16px;
+  }
+  .step h3 { font-size:1.15rem; font-weight:700; margin-bottom:10px; }
+  .step p { color:var(--muted); font-size:0.95rem; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .two-col.reverse { direction:ltr; }
+  .two-col.reverse > * { direction:rtl; }
+  html[lang="en"] .two-col.reverse { direction:ltr; }
+  .feature-list { list-style:none; margin-top:20px; }
+  .feature-list li {
+    display:flex; align-items:flex-start; gap:12px;
+    padding:10px 0; font-size:1rem;
+  }
+  .feature-list li::before {
+    content:'✓'; flex-shrink:0;
+    width:24px; height:24px; border-radius:50%;
+    background:rgba(10,77,104,0.1); color:var(--primary);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.8rem;
+  }
+  .feature-visual {
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    border-radius:20px; padding:40px; color:#fff; text-align:center;
+    min-height:300px; display:flex; flex-direction:column; justify-content:center;
+  }
+  .feature-visual .big-icon { font-size:4rem; margin-bottom:16px; }
+  .feature-visual h3 { font-size:1.4rem; font-weight:700; margin-bottom:10px; }
+  .feature-visual p { opacity:0.9; font-size:0.95rem; }
+
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .price-card {
+    background:var(--white); border-radius:20px; padding:32px 28px;
+    border:2px solid var(--border); transition:all 0.3s;
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured {
+    border-color:var(--accent); position:relative;
+    box-shadow:0 12px 40px rgba(244,162,97,0.2);
+  }
+  .price-card.featured::before {
+    content:'★'; position:absolute; top:-14px; inset-inline-start:50%;
+    transform:translateX(-50%);
+    background:var(--accent); color:#fff;
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.9rem;
+  }
+  .price-card h3 { font-size:1.2rem; font-weight:700; margin-bottom:8px; }
+  .price-card .price { font-size:2rem; font-weight:800; color:var(--primary); margin:12px 0 4px; }
+  .price-card .price small { font-size:0.85rem; font-weight:500; color:var(--muted); }
+  .price-card .commission {
+    display:inline-block; padding:4px 12px; background:rgba(10,77,104,0.08);
+    color:var(--primary); border-radius:8px; font-size:0.85rem; font-weight:600;
+    margin-bottom:20px;
+  }
+  .price-card ul { list-style:none; margin:16px 0 24px; flex:1; }
+  .price-card ul li {
+    padding:8px 0; font-size:0.92rem; display:flex; gap:10px; align-items:flex-start;
+  }
+  .price-card ul li::before { content:'✓'; color:var(--primary); font-weight:800; }
+
+  .cta-section {
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff; text-align:center; border-radius:24px;
+    padding:60px 30px; margin:40px 0;
+  }
+  .cta-section h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:12px; }
+  .cta-section p { opacity:0.9; margin-bottom:28px; max-width:500px; margin-inline:auto; }
+  .cta-section .btn-accent { background:#fff; color:var(--primary); }
+  .cta-section .btn-accent:hover { background:var(--accent); color:#fff; }
+
+  footer {
+    background:#0f172a; color:#cbd5e1; padding:60px 0 30px;
+    margin-top:60px;
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .footer-brand .logo { color:#fff; margin-bottom:16px; }
+  .footer-brand p { font-size:0.9rem; opacity:0.8; max-width:300px; }
+  .footer-col h4 { color:#fff; font-size:1rem; font-weight:700; margin-bottom:16px; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { padding:6px 0; }
+  .footer-col ul li a { color:#cbd5e1; text-decoration:none; font-size:0.9rem; transition:color 0.2s; }
+  .footer-col ul li a:hover { color:var(--accent); }
+  .footer-bottom {
+    border-top:1px solid rgba(255,255,255,0.1); padding-top:24px;
+    text-align:center; font-size:0.85rem; opacity:0.7;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display:none; }
+    .menu-toggle { display:block; }
+    .two-col { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .hero-stats { gap:24px; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns:1fr; }
+    .nav-actions .btn { display:none; }
+    .hero { padding:50px 0 70px; }
+    section { padding:50px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="logo-icon">G</div>
+      <span data-i18n="brand">GulfBazaar</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#categories" data-i18n="nav_products">Products</a></li>
+      <li><a href="#how" data-i18n="nav_how">How It Works</a></li>
+      <li><a href="#sellers" data-i18n="nav_sellers">For Sellers</a></li>
+      <li><a href="#buyers" data-i18n="nav_buyers">For Buyers</a></li>
+      <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button data-lang="fa" class="active">فا</button>
+        <button data-lang="ar">عر</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Get Started</a>
+    </div>
+    <button class="menu-toggle">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-badge" data-i18n="hero_badge">🇮🇷 Iran ↔ Persian Gulf 🇦🇪🇴🇲</div>
+    <h1 data-i18n="hero_title">Your Gateway to Trade Between <span>Iran and the Gulf</span></h1>
+    <p data-i18n="hero_subtitle">The trusted B2B marketplace connecting verified Iranian suppliers with buyers across Oman, UAE, and the Persian Gulf. Secure transactions, logistics support, and quality assurance.</p>
+    <div class="hero-cta">
+      <a href="#sellers" class="btn btn-primary" data-i18n="hero_cta1">Register as Seller</a>
+      <a href="#buyers" class="btn btn-outline" data-i18n="hero_cta2">Request Products</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label" data-i18n="stat1">Verified Suppliers</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i18n="stat2">Gulf Countries</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label" data-i18n="stat3">Support</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-i18n="cat_title">Product Categories</h2>
+      <p data-i18n="cat_subtitle">Everything the Gulf market needs — sourced from trusted Iranian producers</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card"><div class="category-icon">🌿</div><h3 data-i18n="cat1">Saffron & Spices</h3><p data-i18n="cat1d">Premium Persian saffron</p></div>
+      <div class="category-card"><div class="category-icon">🌴</div><h3 data-i18n="cat2">Dates & Dried Fruits</h3><p data-i18n="cat2d">High-quality Iranian dates</p></div>
+      <div class="category-card"><div class="category-icon">🥜</div><h3 data-i18n="cat3">Nuts</h3><p data-i18n="cat3d">Pistachios, almonds, walnuts</p></div>
+      <div class="category-card"><div class="category-icon">🧵</div><h3 data-i18n="cat4">Carpets & Handicrafts</h3><p data-i18n="cat4d">Authentic Persian crafts</p></div>
+      <div class="category-card"><div class="category-icon">🍯</div><h3 data-i18n="cat5">Food & Beverages</h3><p data-i18n="cat5d">Honey, tea, juices</p></div>
+      <div class="category-card"><div class="category-icon">🏭</div><h3 data-i18n="cat6">Industrial Products</h3><p data-i18n="cat6d">Petrochemicals & more</p></div>
+    </div>
+  </div></
+section>
+
+<section id="how" style="background:#fff;">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-i18n="how_title">How It Works</h2>
+      <p data-i18n="how_subtitle">Simple, secure, and transparent — from first contact to delivery</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 data-i18n="step1">Sellers Register</h3>
+        <p data-i18n="step1d">Iranian suppliers create a profile, verify their business, and list their products with photos and pricing.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 data-i18n="step2">Buyers Browse & Request</h3>
+        <p data-i18n="step2d">Gulf buyers browse the catalog, compare suppliers, and submit purchase requests with their requirements.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 data-i18n="step3">We Facilitate the Deal</h3>
+        <p data-i18n="step3d">Our team handles negotiation, contracts, quality checks, logistics, and secure payment between both parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sellers">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2rem);font-weight:800;color:var(--primary-dark);margin-bottom:16px;" data-i18n="sellers_title">For Iranian Sellers</h2>
+        <p style="color:var(--muted);" data-i18n="sellers_subtitle">Reach millions of buyers in the Persian Gulf — without the hassle of international marketing, logistics, and payment complexity.</p>
+        <ul class="feature-list">
+          <li data-i18n="seller1">Direct access to verified Gulf buyers</li>
+          <li data-i18n="seller2">No need for international payment setup</li>
+          <li data-i18n="seller3">We handle shipping, customs, and logistics</li>
+          <li data-i18n="seller4">Marketing and promotion in Arabic</li>
+          <li data-i18n="seller5">Secure payment guaranteed by GulfBazaar</li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="big-icon">🇮🇷</div>
+        <h3 data-i18n="seller_visual_title">Sell to the Gulf</h3>
+        <p data-i18n="seller_visual_desc">From saffron to carpets — your products, our platform, their market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buyers" style="background:#fff;">
+  <div class="container">
+    <div class="two-col reverse">
+      <div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2rem);font-weight:800;color:var(--primary-dark);margin-bottom:16px;" data-i18n="buyers_title">For Gulf Buyers</h2>
+        <p style="color:var(--muted);" data-i18n="buyers_subtitle">Source authentic Iranian products with confidence — every supplier is verified, every shipment is tracked, every transaction is protected.</p>
+        <ul class="feature-list">
+          <li data-i18n="buyer1">Verified Iranian suppliers with real credentials</li>
+          <li data-i18n="buyer2">Quality inspection before every shipment</li>
+          <li data-i18n="buyer3">Competitive factory-direct pricing</li>
+          <li data-i18n="buyer4">Secure escrow payment — money released only after delivery</li>
+          <li data-i18n="buyer5">Arabic-speaking support team</li>
+        </ul>
+      </div>
+      <div class="feature-visual">
+        <div class="big-icon">🇦🇪</div>
+        <h3 data-i18n="buyer_visual_title">Source from Iran</h3>
+        <p data-i18n="buyer_visual_desc">Quality products, verified suppliers, and full protection — all in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-i18n="pricing_title">Pricing Plans</h2>
+      <p data-i18n="pricing_subtitle">Simple subscription + small commission on successful deals</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3 data-i18n="plan1">Basic</h3>
+        <div class="price">5M <small data-i18n="toman">Toman / year</small></div>
+        <div class="commission" data-i18n="comm1">+ 3% commission</div>
+        <ul>
+          <li data-i18n="p1f1">Up to 10 product listings</li>
+          <li data-i18n="p1f2">Basic profile page</li>
+          <li data-i18n="p1f3">Email support</li>
+          <li data-i18n="p1f4">Standard visibility</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" data-i18n="choose">Choose Plan</a>
+      </div>
+      <div class="price-card featured">
+        <h3 data-i18n="plan2">Professional</h3>
+        <div class="price">15M <small data-i18n="toman">Toman / year</small></div>
+        <div class="commission" data-i18n="comm2">+ 2% commission</div>
+        <ul>
+          <li data-i18n="p2f1">Unlimited product listings</li>
+          <li data-i18n="p2f2">Featured profile with badge</li>
+          <li data-i18n="p2f3">Priority support (24/7)</li>
+          <li data-i18n="p2f4">Featured in search results</li>
+          <li data-i18n="p2f5">Free product photography</li>
+        </ul>
+        <a href="#contact" class="btn btn-accent" data-i18n="choose">Choose Plan</a>
+      </div>
+      <div class="price-card">
+        <h3 data-i18n="plan3">Enterprise</h3>
+        <div class="price" data-i18n="custom">Custom</div>
+        <div class="commission" data-i18n="comm3">+ 1% commission</div>
+        <ul>
+          <li data-i18n="p3f1">Everything in Professional</li>
+          <li data-i18n="p3f2">Dedicated account manager</li>
+          <li data-i18n="p3f3">Custom integrations</li>
+          <li data-i18n="p3f4">Bulk shipping discounts</li>
+          <li data-i18n="p3f5">Priority logistics</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" data-i18n="contact_us">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta-section">
+      <h2 data-i18n="cta_title">Ready to Start Trading?</h2>
+      <p data-i18n="cta_subtitle">Join hundreds of Iranian sellers and Gulf buyers already using GulfBazaar.</p>
+      <a href="mailto:info@gulf-bazaar.com" class="btn btn-accent" data-i18n="cta_btn">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><div class="logo-icon">G</div><span>GulfBazaar</span></a>
+        <p data-i18n="footer_desc">The trusted B2B marketplace connecting Iranian suppliers with buyers across the Persian Gulf.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_products">Products</h4>
+        <ul>
+          <li><a href="#" data-i18n="cat1">Saffron & Spices</a></li>
+          <li><a href="#" data-i18n="cat2">Dates & Dried Fruits</a></li>
+          <li><a href="#" data-i18n="cat3">Nuts</a></li>
+          <li><a href="#" data-i18n="cat4">Carpets & Handicrafts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_company">Company</h4>
+        <ul>
+          <li><a href="#" data-i18n="footer_about">About Us</a></li>
+          <li><a href="#" data-i18n="footer_contact">Contact</a></li>
+          <li><a href="#" data-i18n="footer_terms">Terms</a></li>
+          <li><a href="#" data-i18n="footer_privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <ul>
+          <li>📧 info@gulf-bazaar.com</li>
+          <li>📱 +971 XX XXX XXXX</li>
+          <li>📱 +98 XXX XXX XXXX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 GulfBazaar. <span data-i18n="footer_rights">All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  fa: {
+    brand:'بازار خلیج',
+    nav_products:'محصولات', nav_how:'نحوه کار', nav_sellers:'فروشندگان', nav_buyers:'خریداران', nav_pricing:'قیمت‌گذاری', nav_cta:'شروع کنید',
+    hero_badge:'🇮🇷 ایران ↔ خلیج فارس 🇦🇪🇴🇲',
+    hero_title:'دروازه‌ی تجارت بین <span>ایران و خلیج فارس</span>',
+    hero_subtitle:'بازار B2B مطمئن که تأمین‌کنندگان معتبر ایرانی را به خریداران عمان، امارات و سراسر خلیج فارس متصل می‌کند. تراکنش امن، پشتیبانی لجستیک و تضمین کیفیت.',
+    hero_cta1:'ثبت‌نام فروشنده', hero_cta2:'درخواست محصول',
+    stat1:'تأمین‌کننده معتبر', stat2:'کشور خلیج فارس', stat3:'پشتیبانی',
+    cat_title:'دسته‌بندی محصولات',
+    cat_subtitle:'هر آنچه بازار خلیج فارس نیاز دارد — از تولیدکنندگان معتبر ایرانی',
+    cat1:'زعفران و ادویه', cat1d:'زعفران درجه یک ایرانی',
+    cat2:'خرما و میوه خشک', cat2d:'خرمای باکیفیت ایرانی',
+    cat3:'آجیل', cat3d:'پسته، بادام، گردو',
+    cat4:'فرش و صنایع دستی', cat4d:'صنایع دستی اصیل ایرانی',
+    cat5:'مواد غذایی و نوشیدنی', cat5d:'عسل، چای، آبمیوه',
+    cat6:'محصولات صنعتی', cat6d:'پتروشیمی و بیشتر',
+    how_title:'نحوه کار',
+    how_subtitle:'ساده، امن و شفاف — از اولین تماس تا تحویل',
+    step1:'فروشندگان ثبت‌نام می‌کنند',
+    step1d:'تأمین‌کنندگان ایرانی پروفایل می‌سازند، کسب‌وکار را تأیید می‌کنند و محصولات را با عکس و قیمت ثبت می‌کنند.',
+    step2:'خریداران مرور و درخواست می‌دهند',
+    step2d:'خریداران خلیج فارس کاتالوگ را مرور می‌کنند، تأمین‌کنندگان را مقایسه می‌کنند و درخواست خرید ارسال می‌کنند.',
+    step3:'ما معامله را تسهیل می‌کنیم',
+    step3d:'تیم ما مذاکره، قرارداد، کنترل کیفیت، لجستیک و پرداخت امن بین دو طرف را مدیریت می‌کند.',
+    sellers_title:'برای فروشندگان ایرانی',
+    sellers_subtitle:'بدون دردسر بازاریابی بین‌المللی، لجستیک و پرداخت، به میلیون‌ها خریدار در خلیج فارس دسترسی پیدا کنید.',
+    seller1:'دسترسی مستقیم به خریداران معتبر خلیج فارس',
+    seller2:'بدون نیاز به راه‌اندازی پرداخت بین‌المللی',
+    seller3:'حمل‌ونقل، گمرک و لجستیک با ما',
+    seller4:'بازاریابی و تبلیغات به زبان عربی',
+    seller5:'پرداخت امن تضمین‌شده توسط بازار خلیج',
+    seller_visual_title:'به خلیج فارس بفروشید',
+    seller_visual_desc:'از زعفران تا فرش — محصولات شما، پلتفرم ما، بازار آن‌ها.',
+    buyers_title:'برای خریداران خلیج فارس',
+    buyers_subtitle:'با اطمینان محصولات اصیل ایرانی را تأمین کنید — هر تأمین‌کننده تأیید شده، هر محموله ردیابی می‌شود، هر تراکنش محافظت می‌شود.',
+    buyer1:'تأمین‌کنندگان معتبر ایرانی با مدارک واقعی',
+    buyer2:'بازرسی کیفیت قبل از هر محموله',
+    buyer3:'قیمت رقابتی مستقیم از کارخانه',
+    buyer4:'پرداخت امانی امن — پول فقط بعد از تحویل آزاد می‌شود',
+    buyer5:'تیم پشتیبانی عربی‌زبان',
+    buyer_visual_title:'از ایران تأمین کنید',
+    buyer_visual_desc:'محصولات باکیفیت، تأمین‌کنندگان معتبر و حفاظت کامل — همه در یک جا.',
+    pricing_title:'پلن‌های قیمت‌گذاری',
+    pricing_subtitle:'اشتراک ساده + کمیسیون کم روی معاملات موفق',
+    plan1:'پایه', plan2:'حرفه‌ای', plan3:'سازمانی',
+    toman:'تومان / سال', custom:'سفارشی',
+    comm1:'+ ۳٪ کمیسیون', comm2:'+ ۲٪ کمیسیون', comm3:'+ ۱٪ کمیسیون',
+    p1f1:'تا ۱۰ محصول', p1f2:'صفحه پروفایل پایه', p1f3:'پشتیبانی ایمیلی', p1f4:'نمایش استاندارد',
+    p2f1:'محصولات نامحدود', p2f2:'پروفایل ویژه با نشان', p2f3:'پشتیبانی اولویت‌دار ۲۴/۷', p2f4:'نمایش ویژه در نتایج', p2f5:'عکاسی رایگان محصولات',
+    p3f1:'همه‌چیز در حرفه‌ای', p3f2:'مدیر حساب اختصاصی', p3f3:'یکپارچه‌سازی سفارشی', p3f4:'تخفیف حمل عمده', p3f5:'لجستیک اولویت‌دار',
+    choose:'انتخاب پلن', contact_us:'تماس با ما',
+    cta_title:'آماده شروع تجارت هستید؟',
+    cta_subtitle:'به صدها فروشنده ایرانی و خریدار خلیج فارس بپیوندید که از بازار خلیج استفاده می‌کنند.',
+    cta_btn:'تماس بگیرید',
+    footer_desc:'بازار B2B مطمئن که تأمین‌کنندگان ایرانی را به خریداران سراسر خلیج فارس متصل می‌کند.',
+    footer_products:'محصولات', footer_company:'شرکت', footer_contact:'تماس',
+    footer_about:'درباره ما', footer_terms:'قوانین', footer_privacy:'حریم خصوصی',
+    footer_rights:'تمامی حقوق محفوظ است.'
+  },
+  ar: {
+    brand:'سوق الخليج',
+    nav_products:'المنتجات', nav_how:'كيف يعمل', nav_sellers:'للبائعين', nav_buyers:'للمشترين', nav_pricing:'الأسعار', nav_cta:'ابدأ الآن',
+    hero_badge:'🇮🇷 إيران ↔ الخليج العربي 🇦🇪🇴🇲',
+    hero_title:'بوابتك للتجارة بين <span>إيران والخليج</span>',
+    hero_subtitle:'سوق B2B الموثوق الذي يربط الموردين الإيرانيين المعتمدين بالمشترين في عُمان والإمارات وجميع أنحاء الخليج. معاملات آمنة، دعم لوجستي، وضمان الجودة.',
+    hero_cta1:'سجّل كبائع', hero_cta2:'اطلب منتجات',
+    stat1:'مورد معتمد', stat2:'دول خليجية', stat3:'دعم',
+    cat_title:'فئات المنتجات',
+    cat_subtitle:'كل ما يحتاجه سوق الخليج — من منتجين إيرانيين موثوقين',
+    cat1:'الزعفران والتوابل', cat1d:'زعفران إيراني فاخر',
+    cat2:'التمور والفواكه المجففة', cat2d:'تمور إيرانية عالية الجودة',
+    cat3:'المكسرات', cat3d:'فستق، لوز، جوز',
+    cat4:'السجاد والحرف اليدوية', cat4d:'حرف إيرانية أصيلة',
+    cat5:'الأغذية والمشروبات', cat5d:'عسل، شاي، عصائر',
+    cat6:'المنتجات الصناعية', cat6d:'بتروكيماويات والمزيد',
+    how_title:'كيف يعمل',
+    how_subtitle:'بسيط، آمن، وشفاف — من أول تواصل حتى التسليم',
+    step1:'البائعون يسجّلون',
+    step1d:'الموردون الإيرانيون ينشئون ملفاتهم، يوثّقون أعمالهم، ويسردون منتجاتهم مع الصور والأسعار.',
+    step2:'المشترون يتصفحون ويطلبون',
+    step2d:'مشترو الخليج يتصفحون الكتالوج، يقارنون الموردين، ويرسلون طلبات الشراء.',
+    step3:'نحن نسهّل الصفقة',
+    step3d:'فريقنا يدير التفاوض، العقود، فحص الجودة، اللوجستيات، والدفع الآمن بين الطرفين.',
+    sellers_title:'للبائعين الإيرانيين',
+    sellers_subtitle:'اوصل إلى ملايين المشترين في الخليج — بدون تعقيدات التسويق الدولي واللوجستيات والدفع.',
+    seller1:'وصول مباشر إلى مشترين خليجيين معتمدين',
+    seller2:'لا حاجة لإعداد دفع دولي',
+    seller3:'نتولى الشحن والجمارك واللوجستيات',
+    seller4:'تسويق وترويج باللغة العربية',
+    seller5:'دفع آمن مضمون من سوق الخليج',
+    seller_visual_title:'بِع إلى الخليج',
+    seller_visual_desc:'من الزعفران إلى السجاد — منتجاتك، منصتنا، سوقهم.',
+    buyers_title:'لمشتري الخليج',
+    buyers_subtitle:'اشترِ منتجات إيرانية أصيلة بثقة — كل مورد موثّق، كل شحنة متتبعة، كل معاملة محمية.',
+    buyer1:'موردون إيرانيون معتمدون بوثائق حقيقية',
+    buyer2:'فحص الجودة قبل كل شحنة',
+    buyer3:'أسعار تنافسية مباشرة من المصنع',
+    buyer4:'دفع آمن بالضمان — يُحرَّر المال فقط بعد التسليم',
+    buyer5:'فريق دعم يتحدث العربية',
+    buyer_visual_title:'اشترِ من إيران',
+    buyer_visual_desc:'منتجات عالية الجودة، موردون موثوقون، وحماية كاملة — في مكان واحد.',
+    pricing_title:'خطط الأسعار',
+    pricing_subtitle:'اشتراك بسيط + عمولة صغيرة على الصفقات الناجحة',
+    plan1:'أساسي', plan2:'احترافي', plan3:'مؤسسي',
+    toman:'ريال / سنة', custom:'مخصص',
+    comm1:'+ ٣٪ عمولة', comm2:'+ ٢٪ عمولة', comm3:'+ ١٪ عمولة',
+    p1f1:'حتى ١٠ منتجات', p1f2:'صفحة ملف أساسية', p1f3:'دعم بالبريد', p1f4:'ظهور عادي',
+    p2f1:'منتجات غير محدودة', p2f2:'ملف مميز بشارة', p2f3:'دعم أولوية ٢٤/٧', p2f4:'ظهور مميز في البحث', p2f5:'تصوير مجاني للمنتجات',
+    p3f1:'كل ما في الاحترافي', p3f2:'مدير حساب مخصص', p3f3:'تكاملات مخصصة', p3f4:'خصومات شحن بالجملة', p3f5:'لوجستيات ذات أولوية',
+    choose:'اختر الخطة', contact_us:'اتصل بنا',
+    cta_title:'جاهز لبدء التجارة؟',
+    cta_subtitle:'انضم إلى مئات البائعين الإيرانيين والمشترين الخليجيين الذين يستخدمون سوق الخليج.',
+    cta_btn:'تواصل معنا',
+    footer_desc:'سوق B2B الموثوق الذي يربط الموردين الإيرانيين بالمشترين في جميع أنحاء الخليج.',
+    footer_products:'المنتجات', footer_company:'الشركة', footer_contact:'اتصال',
+    footer_about:'من نحن', footer_terms:'الشروط', footer_privacy:'الخصوصية',
+    footer_rights:'جميع الحقوق محفوظة.'
+  },
+  en: {
+    brand:'GulfBazaar',
+    nav_products:'Products', nav_how:'How It Works', nav_sellers:'For Sellers', nav_buyers:'For Buyers', nav_pricing:'Pricing', nav_cta:'Get Started',
+    hero_badge:'🇮🇷 Iran ↔ Persian Gulf 🇦🇪🇴🇲',
+    hero_title:'Your Gateway to Trade Between <span>Iran and the Gulf</span>',
+    hero_subtitle:'The trusted B2B marketplace connecting verified Iranian suppliers with buyers across Oman, UAE, and the Persian Gulf. Secure transactions, logistics support, and quality assurance.',
+    hero_cta1:'Register as Seller', hero_cta2:'Request Products',
+    stat1:'Verified Suppliers', stat2:'Gulf Countries', stat3:'Support',
+    cat_title:'Product Categories',
+    cat_subtitle:'Everything the Gulf market needs — sourced from trusted Iranian producers',
+    cat1:'Saffron & Spices', cat1d:'Premium Persian saffron',
+    cat2:'Dates & Dried Fruits', cat2d:'High-quality Iranian dates',
+    cat3:'Nuts', cat3d:'Pistachios, almonds, walnuts',
+    cat4:'Carpets & Handicrafts', cat4d:'Authentic Persian crafts',
+    cat5:'Food & Beverages', cat5d:'Honey, tea, juices',
+    cat6:'Industrial Products', cat6d:'Petrochemicals & more',
+    how_title:'How It Works',
+    how_subtitle:'Simple, secure, and transparent — from first contact to delivery',
+    step1:'Sellers Register',
+    step1d:'Iranian suppliers create a profile, verify their business, and list their products with photos and pricing.',
+    step2:'Buyers Browse & Request',
+    step2d:'Gulf buyers browse the catalog, compare suppliers, and submit purchase requests with their requirements.',
+    step3:'We Facilitate the Deal',
+    step3d:'Our team handles negotiation, contracts, quality checks, logistics, and secure payment between both parties.',
+    sellers_title:'For Iranian Sellers',
+    sellers_subtitle:'Reach millions of buyers in the Persian Gulf — without the hassle of international marketing, logistics, and payment complexity.',
+    seller1:'Direct access to verified Gulf buyers',
+    seller2:'No need for international payment setup',
+    seller3:'We handle shipping, customs, and logistics',
+    seller4:'Marketing and promotion in Arabic',
+    seller5:'Secure payment guaranteed by GulfBazaar',
+    seller_visual_title:'Sell to the Gulf',
+    seller_visual_desc:'From saffron to carpets — your products, our platform, their market.',
+    buyers_title:'For Gulf Buyers',
+    buyers_subtitle:'Source authentic Iranian products with confidence — every supplier is verified, every shipment is tracked, every transaction is protected.',
+    buyer1:'Verified Iranian suppliers with real credentials',
+    buyer2:'Quality inspection before every shipment',
+    buyer3:'Competitive factory-direct pricing',
+    buyer4:'Secure escrow payment — money released only after delivery',
+    buyer5:'Arabic-speaking support team',
+    buyer_visual_title:'Source from Iran',
+    buyer_visual_desc:'Quality products, verified suppliers, and full protection — all in one place.',
+    pricing_title:'Pricing Plans',
+    pricing_subtitle:'Simple subscription + small commission on successful deals',
+    plan1:'Basic', plan2:'Professional', plan3:'Enterprise',
+    toman:'Toman / year', custom:'Custom',
+    comm1:'+ 3% commission', comm2:'+ 2% commission', comm3:'+ 1% commission',
+    p1f1:'Up to 10 product listings', p1f2:'Basic profile page', p1f3:'Email support', p1f4:'Standard visibility',
+    p2f1:'Unlimited product listings', p2f2:'Featured profile with badge', p2f3:'Priority support (24/7)', p2f4:'Featured in search results', p2f5:'Free product photography',
+    p3f1:'Everything in Professional', p3f2:'Dedicated account manager', p3f3:'Custom integrations', p3f4:'Bulk shipping discounts', p3f5:'Priority logistics',
+    choose:'Choose Plan', contact_us:'Contact Us',
+    cta_title:'Ready to Start Trading?',
+    cta_subtitle:'Join hundreds of Iranian sellers and Gulf buyers already using GulfBazaar.',
+    cta_btn:'Get in Touch',
+    footer_desc:'The trusted B2B marketplace connecting Iranian suppliers with buyers across the Persian Gulf.',
+    footer_products:'Products', footer_company:'Company', footer_contact:'Contact',
+    footer_about:'About Us', footer_terms:'Terms', footer_privacy:'Privacy',
+    footer_rights:'All rights reserved.'
+  }
+};
+
+function setLanguage(lang) {
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = (lang === 'en') ? 'ltr' : 'rtl';
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  
+  document.title = lang === 'fa' ? 'بازار خلیج | GulfBazaar' : 
+                   lang === 'ar' ? 'سوق الخليج | GulfBazaar' : 
+                   'GulfBazaar | Iran-Gulf B2B Marketplace';
+  
+  localStorage.setItem('gb_lang', lang);
+}
+
+document.querySelectorAll('.lang-switch button').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem('gb_lang') || 'fa';
+setLanguage(savedLang);
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body></
+html>
